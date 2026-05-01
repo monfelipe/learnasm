@@ -1,10 +1,11 @@
 .global _start
-.intel_syntax noprefix
+.intel_syntax noprefix # no prefixes
 
 _start:
     CALL print
     JMP exit
     
+# yeah
 
 print:
     MOV rax, 1
@@ -12,6 +13,8 @@ print:
     LEA rsi, [hello_str]
     MOV rdx, 15
     SYSCALL
+    
+    # i want separate
 
     MOV rax, 1
     MOV rdi, 1
@@ -21,7 +24,7 @@ print:
     RET
 
 exit:
-    MOV rax, 0x3c
+    MOV rax, 60
     MOV rdi, 0
     SYSCALL
 
